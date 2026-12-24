@@ -1,0 +1,43 @@
+# Dependencies (covers root and nested client/server/workspaces)
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build & framework outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Logs & package-manager caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# Local uploads / DB files (if you store user photos or SQLite locally)
+uploads/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
