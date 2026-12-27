@@ -1,6 +1,13 @@
-/* body {
-    background-color: rgb(255, 255, 255);
-} */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
 
 /* navbar */
 .navbar{
@@ -51,4 +58,86 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: space-evenly;
+}
+
+/* Listings Grid */
+
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 991px) {
+    .listings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 575px) {
+    .listings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cards */
+
+.card {
+    border: none !important;
+    background: transparent;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 0.5rem 0 !important;
+}
+
+.card-text {
+    font-weight: 400;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Hover Effect */
+
+.listing-link:hover .card-img-top {
+    opacity: 0.85;
+}
+
+/* New Page */
+.add-btn {
+    background-color:  #fe424d !important;
+    border: none;
+ }
+
+ /* Edit page */
+.edit-btn {
+    background-color:  #fe424d !important;
+    border: none;
+}
+
+/* Show Page */
+.show-img {
+    height: 30vh;
+}
+
+.btns {
+    display: flex;
+}
+
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
 }
