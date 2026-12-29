@@ -4,6 +4,7 @@
   <div class="col-10 mx-auto col-md-8 offset-md-2 col-lg-6 offset-lg-3">
     <h3 class="fs-4 fs-md-3 mb-3">Create a New Listing</h3>
     <form method="POST" action="/listings" novalidate class="needs-validation">
+
       <div class="mb-2 mb-md-3">
         <label for="title" class="form-label">Title</label>
         <input 
@@ -12,6 +13,7 @@
           type="text" 
           class="form-control form-control-sm form-control-md-normal"
           required >
+          <div class="valid-feedback">Title looks good!</div>
       </div>
 
       <div class="mb-2 mb-md-3">
@@ -34,9 +36,10 @@
           <label for="price" class="form-label">Price</label>
           <input 
             name="listing[price]" 
-            placeholder="1200" type="number" 
+            placeholder="1200"
             class="form-control"
             required >
+         <div class="invalid-feedback">Enter the proper price!</div> 
         </div>
 
         <div class="mb-2 mb-md-3 col-sm-7 col-md-8">
@@ -47,6 +50,7 @@
             type="text" 
             class="form-control"
             required >
+          <div class="invalid-feedback">Enter the proper price!</div>
         </div>
       </div>
 
