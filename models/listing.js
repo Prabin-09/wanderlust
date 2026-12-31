@@ -1,6 +1,8 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
+const DEFAULT_LISTING_IMAGE =
+    "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60";
 
 const listingSchema = new Schema({
     title: {
@@ -15,21 +17,10 @@ const listingSchema = new Schema({
         },
         url: {
         type: String,
-        default: "https://unsplash.com/photos/snowy-mountain-peaks-at-golden-hour-1_gd5y2G2so",
-        set: (v) => (
-            v === "" 
-                ? "https://unsplash.com/photos/snowy-mountain-peaks-at-golden-hour-1_gd5y2G2so "
-                : v),
+        default: DEFAULT_LISTING_IMAGE,
+        set: (v) => (v === "" ? DEFAULT_LISTING_IMAGE : v),
         },
     },
-    // image: {
-    //     type: String,
-    //     default: "https://unsplash.com/photos/snowy-mountain-peaks-at-golden-hour-1_gd5y2G2so",
-    //     set: (v) => 
-    //         v === "" 
-    //             ? "https://unsplash.com/photos/snowy-mountain-peaks-at-golden-hour-1_gd5y2G2so"
-    //             : v,
-    // }, 
     price: Number,
     location: String,
     country: String,

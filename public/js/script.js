@@ -2,7 +2,20 @@
 (() => {
   'use strict'
 
- const forms = document.querySelectorAll('form.needs-validation')
+  const forms = document.querySelectorAll('form.needs-validation')
+
+  const updateControlValidity = control => {
+    if (!control.willValidate) {
+      return
+    }
+
+    const isValid = control.validity.valid
+    const isEmptyOptional = !control.required && control.value === ''
+
+    control.classList.toggle('is-invalid', !isValid)
+    control.classList.toggle('is-valid', isValid && !isEmptyOptional)
+    control.setAttribute('aria-invalid', String(!isValid))
+  }
 
   for (const form of forms) {
     form.addEventListener('submit', event => {
@@ -10,20 +23,18 @@
         event.preventDefault()
         event.stopPropagation()
       }
+
       form.classList.add('was-validated')
-      
+
       for (const control of form.elements) {
-        if (control.willValidate) {
-          control.setAttribute('aria-invalid', String(!control.validity.valid))
-        }
+        updateControlValidity(control)
       }
     })
 
-    // Clear aria-invalid as users correct individual fields
     form.addEventListener('input', event => {
       const control = event.target
-      if (control.willValidate && control.hasAttribute('aria-invalid')) {
-        control.setAttribute('aria-invalid', String(!control.validity.valid))
+      if (form.classList.contains('was-validated')) {
+        updateControlValidity(control)
       }
     })
   }
